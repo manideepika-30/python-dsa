@@ -1,21 +1,23 @@
+# Definition for singly-linked list.
+# class ListNode(object):
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
 class Solution(object):
     def removeNthFromEnd(self, head, n):
         dummy = ListNode(0)
+        res = dummy
         dummy.next = head
 
         slow = dummy
         fast = dummy
 
-        # Move fast n steps ahead
         for i in range(n):
             fast = fast.next
-
-        # Move both pointers
-        while fast.next:
-            slow = slow.next
+        
+        while fast and fast.next:
             fast = fast.next
-
-        # Remove the node
+            slow = slow.next
         slow.next = slow.next.next
 
-        return dummy.next
+        return res.next
